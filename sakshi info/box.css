@@ -1,0 +1,27 @@
+.box1 {
+    width: 187px;
+    height: 163px;
+    background-color: plum;
+    font-size: 29px;
+    color: rgb(19, 112, 193);
+    font-style: italic;
+    padding: 39px;
+    border: 2px solid red;
+    border-radius: 26px;
+    background-image: url("car-cars-lamborghini-aventador-63764.jpg");
+    background-size: cover;
+    text-align: center;
+    text-shadow: 2px 1px 2px black;
+    box-shadow: 2px 2px 2px 2px blanchedalmond;
+    margin: 66px;
+}
+
+.parent {
+    height: 700px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: black;
+    justify-content: space-between;
+}

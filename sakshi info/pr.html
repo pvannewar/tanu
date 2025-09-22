@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TANUSHRII</title>
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f7f7f7;
+        color: #333;
+        overflow-x: hidden;
+    }
+
+    /* Hero Section */
+    .hero {
+        background-color: #FFC72C;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        padding: 50px 30px;
+        height: 100vh;
+        color: white;
+    }
+
+    .hero .card-stack {
+        position: relative;
+        width: 446px;
+        height: 400px;
+    }
+
+    .hero .card-stack img {
+        position: absolute;
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
+        cursor: pointer;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        transition: transform 0.3s, top 0.3s;
+    }
+
+    /* Fan effect for hero */
+    .hero .card-stack img:nth-child(1) { top: 0px; left: 0px; transform: rotate(-10deg); z-index:5; }
+    .hero .card-stack img:nth-child(2) { top: 10px; left: 10px; transform: rotate(-5deg); z-index:4; }
+    .hero .card-stack img:nth-child(3) { top: 20px; left: 20px; transform: rotate(0deg); z-index:3; }
+
+    .hero .card-stack img:hover {
+        transform: scale(1.05) rotate(0deg);
+        z-index:10;
+    }
+
+    .hero .text {
+        max-width: 50%;
+        font-size: 30px;
+        font-weight: bold;
+        line-height: 1.6;
+    }
+
+    .cta-button {
+        background-color: #f59e42;
+        color: white;
+        padding: 15px 30px;
+        font-size: 20px;
+        text-decoration: none;
+        border-radius: 50px;
+        transition: background-color 0.3s ease-in-out;
+        margin-top: 20px;
+    }
+
+    .cta-button:hover {
+        background-color: #d9842f;
+    }
+
+    /* Testimonials Section */
+    .container {
+        padding: 50px 20px;
+        text-align: center;
+        background-color: pink;
+    }
+
+    h1 {
+        font-size: 36px;
+        font-weight: bold;
+        color: #222;
+    }
+
+    .carousel {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        max-width: 800px;
+        margin: auto;
+    }
+
+    .carousel-item {
+        display: none;
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        margin: 10px;
+    }
+
+    .carousel-item img {
+        width: 24%;
+        height: 100%;
+    }
+
+    .carousel-text {
+        width: 50%;
+        padding: 20px;
+        text-align: left;
+    }
+
+    .carousel-text h2 {
+        color: #222;
+        font-size: 22px;
+    }
+
+    .carousel-text p {
+        color: #555;
+        font-size: 16px;
+    }
+
+    .nav-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: black;
+        color: white;
+        border: none;
+        padding: 10px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 18px;
+    }
+
+    .prev { left: -40px; }
+    .next { right: -40px; }
+
+    .dots {
+        display: flex;
+        justify-content: center;
+        margin-top: 10px;
+    }
+
+    .dot {
+        height: 10px;
+        width: 10px;
+        margin: 0 5px;
+        background-color: gray;
+        border-radius: 50%;
+        display: inline-block;
+        cursor: pointer;
+    }
+
+    .active { background-color: black; }
+
+    /* Modal Popup */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.8);
+        justify-content: center;
+        align-items: center;
+    }
+
+    .modal img {
+        max-width: 90%;
+        max-height: 80%;
+        border-radius: 8px;
+    }
+
+    .close {
+        position: absolute;
+        top: 20px;
+        right: 30px;
+        font-size: 40px;
+        color: white;
+        cursor: pointer;
+    }
+
+    /* Hearts animation */
+    .heart {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: red;
+        border-radius: 50%;
+        opacity: 0.7;
+        animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0) rotate(0deg); }
+        50% { transform: translateY(-50px) rotate(180deg); }
+        100% { transform: translateY(0) rotate(360deg); }
+    }
+</style>
+</head>
+<body>
+
+<!-- Hero Section -->
+<div class="hero">
+    <div class="card-stack">
+        <img src="tanuShrii/IMG-20250915-WA0003.jpg" alt="Lovely Moment 1">
+        <img src="tanuShrii/IMG-20250915-WA0010.jpg" alt="Lovely Moment 2">
+        <img src="tanuShrii/IMG-20250915-WA0011.jpg" alt="Lovely Moment 3">
+    </div>
+    <div class="text">
+        <h1>Thank You for Coming into My Life</h1>
+        <p>Your presence fills my life with love, warmth, and endless joy. You are the melody my heart sings, the light that brightens my soul, and the love that makes my journey meaningful.</p>
+        <a href="#messages" class="cta-button">Send a Message</a>
+    </div>
+</div>
+
+<!-- Testimonials Section -->
+<div class="container">
+    <h1>Hey, you!</h1>
+    <p>You are actually looking really cute in real life! 😊</p>
+    <p>Your smile is absolutely adorable, and your presence makes everything better. ✨</p>
+    <p>Can we go on date? ❤️</p>
+    <button onclick="alert('Yay! Can’t wait for our next date! ❤️')">Yes, of course!</button>
+    <h1>In Radha, Krishna found his soul, and in Krishna, Radha found her eternity.</h1>
+
+    <div class="carousel">
+        <button class="nav-btn prev" onclick="changeSlide(-1)">&#9664;</button>
+
+        <!-- Carousel Item 1 -->
+        <div class="carousel-item">
+            <img src="tanuShrii/WhatsApp Image 2025-09-13 at 09.59.47_ae6a01b3.jpg" alt="Testimonial 1">
+            <div class="carousel-text">
+                <h2>Your smile lights everything up 😊✨</h2>
+                <p>Woh jo smile hai, bilkul jaise dhoop ki pehli kirnein ho...</p>
+            </div>
+        </div>
+
+        <!-- Carousel Item 2 -->
+        <div class="carousel-item">
+            <img src="tanuShrii/WhatsApp Image 2025-09-15 at 22.02.05_9d095ec7.jpg" alt="Testimonial 2">
+            <div class="carousel-text">
+                <h2>Aaj Ka Rose Hai Khaas 🌹</h2>
+                <p>Tere chehre pe jo muskaan hai...</p>
+            </div>
+        </div>
+
+        <!-- Carousel Item 3 -->
+        <div class="carousel-item">
+            <img src="tanuShrii/WhatsApp Image 2025-09-13 at 13.53.53_cf25c691.jpg" alt="Testimonial 3">
+            <div class="carousel-text">
+                <h2>Saree Mein Teri Khoobsurati 🌸</h2>
+                <p>Saree ki chaadar, jaise raat ki khushbu...</p>
+            </div>
+        </div>
+
+        <button class="nav-btn next" onclick="changeSlide(1)">&#9654;</button>
+    </div>
+
+    <div class="dots">
+        <span class="dot active" onclick="currentSlide(1)"></span>
+        <span class="dot" onclick="currentSlide(2)"></span>
+        <span class="dot" onclick="currentSlide(3)"></span>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+    <span class="close" id="close">&times;</span>
+    <img id="modalImg" src="">
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Hearts Animation
+    for (let i = 0; i < 30; i++) {
+        let heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.top = Math.random() * 100 + "vh";
+        heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        document.body.appendChild(heart);
+    }
+
+    // Hero Card Popup
+    const heroStack = document.querySelector(".hero .card-stack");
+    const modal = document.getElementById("modal");
+    const modalImg = document.getElementById("modalImg");
+    const closeBtn = document.getElementById("close");
+
+    heroStack.querySelectorAll("img").forEach(img => {
+        img.addEventListener("click", () => {
+            modal.style.display = "flex";
+            modalImg.src = img.src;
+        });
+    });
+
+    closeBtn.addEventListener("click", () => modal.style.display = "none");
+    modal.addEventListener("click", e => {
+        if (e.target === modal) modal.style.display = "none";
+    });
+
+    // Carousel
+    let currentIndex = 0;
+    const slides = document.querySelectorAll(".carousel-item");
+    const dots = document.querySelectorAll(".dot");
+
+    function showSlide(index) {
+        if (index >= slides.length) currentIndex = 0;
+        if (index < 0) currentIndex = slides.length - 1;
+
+        slides.forEach(slide => slide.style.display = "none");
+        dots.forEach(dot => dot.classList.remove("active"));
+
+        slides[currentIndex].style.display = "flex";
+        dots[currentIndex].classList.add("active");
+    }
+
+    window.changeSlide = function(n) {
+        currentIndex += n;
+        showSlide(currentIndex);
+    }
+
+    window.currentSlide = function(n) {
+        currentIndex = n - 1;
+        showSlide(currentIndex);
+    }
+
+    showSlide(currentIndex);
+});
+</script>
+
+</body>
+</html>

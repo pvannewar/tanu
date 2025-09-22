@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Train Animation</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background: #f7f7f7;
+    }
+
+    .hero {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: #ffc72c;
+    }
+
+    /* Card Stack */
+    .card-stack {
+        position: relative;
+        width: 280px;
+        height: 380px;
+    }
+
+    .card-stack img {
+        position: absolute;
+        width: 100%;
+        border-radius: 10px;
+        cursor: pointer;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        transition: transform 0.3s ease, top 0.3s ease;
+    }
+
+    .card-stack img:nth-child(1) { top: 0; left: 0; transform: rotate(-10deg); z-index: 3; }
+    .card-stack img:nth-child(2) { top: 10px; left: 10px; transform: rotate(-5deg); z-index: 2; }
+    .card-stack img:nth-child(3) { top: 20px; left: 20px; transform: rotate(0deg); z-index: 1; }
+
+    .card-stack img:hover {
+        transform: scale(1.05) rotate(0deg);
+        z-index: 10;
+    }
+
+    /* Modal */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: rgba(0,0,0,0.9);
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .close {
+        position: fixed;
+        top: 20px; right: 30px;
+        font-size: 40px;
+        color: white;
+        cursor: pointer;
+        z-index: 1100;
+    }
+
+    /* Train animation */
+    .train-track {
+        display: flex;
+        animation: moveTrain 25s linear infinite;
+    }
+
+    .train-track img {
+        height: 70vh;
+        margin: 0 20px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    }
+
+    @keyframes moveTrain {
+        from { transform: translateX(100%); }
+        to { transform: translateX(-100%); }
+    }
+</style>
+</head>
+<body>
+
+<!-- Hero Section -->
+<div class="hero">
+    <div class="card-stack" id="cardStack">
+        <img src="tanuShrii/IMG-20250915-WA0003.jpg" alt="Photo 1">
+        <img src="tanuShrii/IMG-20250915-WA0010.jpg" alt="Photo 2">
+        <img src="tanuShrii/IMG-20250915-WA0011.jpg" alt="Photo 3">
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+    <span class="close" id="close">&times;</span>
+    <div class="train-track" id="trainTrack"></div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const cardStack = document.getElementById("cardStack");
+    const modal = document.getElementById("modal");
+    const trainTrack = document.getElementById("trainTrack");
+    const closeBtn = document.getElementById("close");
+
+    // All images from folder
+    const folderImages = [
+        "tanuShrii/WhatsApp Image 2025-09-12 at 22.15.53_b0931fb0.jpg",
+        "tanuShrii/WhatsApp Image 2025-09-12 at 22.15.55_bf672f79.jpg",
+        "tanuShrii/IMG-20250915-WA00010.jpg",
+        "tanuShrii/IMG-20250915-WA00011.jpg",
+        "tanuShrii/IMG-20250915-WA0007.jpg"
+    ];
+
+    // Show animated train when any card is clicked
+    cardStack.querySelectorAll("img").forEach(img => {
+        img.addEventListener("click", () => {
+            modal.style.display = "flex";
+            trainTrack.innerHTML = "";
+
+            // Duplicate images twice so train looks endless
+            for (let i = 0; i < 2; i++) {
+                folderImages.forEach(src => {
+                    let image = document.createElement("img");
+                    image.src = src;
+                    trainTrack.appendChild(image);
+                });
+            }
+        });
+    });
+
+    closeBtn.addEventListener("click", () => {
+        modal.style.display = "none";
+    });
+
+    modal.addEventListener("click", e => {
+        if (e.target === modal) modal.style.display = "none";
+    });
+});
+</script>
+
+</body>
+</html>
