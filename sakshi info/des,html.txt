@@ -1,9 +1,0 @@
- <dl style="background-color: black; color: white; width: 300px; height: 200px;" >
-        <h1 style="width: 300px; margin-left: 40px;">MOVIES INFO</h1>
-        <dt>Sita Raman</dt> <!--DISCRIPTION TERM-->
-        <dd>It Is A Telugu Movie</dd>
-        <dd>In This Acter Is DQ</dd>
-        <dt>Chaava</dt>
-        <dd>It Is A Historical Movie</dd>
-        
-</dl>
